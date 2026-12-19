@@ -1,137 +1,147 @@
-# ShopPK — Daraz-style E-commerce Marketplace
+# ShopPK - Full-Stack E-Commerce Marketplace
 
-A full-stack e-commerce marketplace built with Next.js (App Router), TypeScript, Prisma/PostgreSQL and Better Auth. It includes a complete customer storefront, a real business backend (pricing, coupons, inventory, order lifecycle) and an admin dashboard.
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-6-2d3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169e1?logo=postgresql&logoColor=white)
+![CI](https://github.com/Sohail-AI-Architect/shoppk/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Features
+ShopPK is a full-stack Pakistani e-commerce marketplace demo built with Next.js App Router, TypeScript, Prisma/PostgreSQL, and Better Auth. It includes a customer storefront (catalog, cart, checkout, wishlist, account/orders), a real admin dashboard, and optional Stripe/Cloudinary/Google Maps integrations - with a polished light/dark UI.
 
-### Customer storefront
-- Home page: hero banner, category rail, flash deals with countdown, featured products
-- Catalog: category pages, product listing with brand/price filters, sorting, pagination
-- Product detail: image gallery, reviews & ratings, related products, quantity selector
-- Search with live suggestions (products + categories)
-- Cart (persistent, Zustand + localStorage), cart drawer, wishlist
-- Checkout: addresses, coupon validation, shipping rules (free above Rs 3,000), COD or Stripe
-- Auth: email/password sign-up, sign-in, account pages (orders, order detail with tracking timeline & cancel, addresses)
-- Coupons with usage limits, per-user caps and expiry
+## Highlights
 
-### Admin dashboard (`/admin`)
-- Overview stats, low stock alerts, recent orders
-- Product CRUD with image uploads (Cloudinary signed uploads + manual URL fallback)
-- Category manager, inventory adjustments
-- Order management: status transitions, payment marking, order detail
-- Customers list, coupon management
-- Analytics: revenue, orders, top products
+| Area | What it includes |
+|---|---|
+| Storefront | Home, category/catalog browsing, search suggestions, product detail, wishlist, cart drawer, checkout, account/orders/addresses |
+| Commerce flows | Pricing/coupons, shipping rules, COD checkout, optional Stripe checkout, order lifecycle and tracking |
+| Admin dashboard | Overview, products/categories, inventory, orders, customers, coupons, analytics (role-protected) |
+| Auth & roles | Better Auth email/password sign-in/sign-up, session-based admin access control |
+| Integrations | PostgreSQL + Prisma, Stripe (optional), Cloudinary uploads (optional), Google Maps/Leaflet address picker (optional) |
+| UI/UX | ShopPK orange brand, responsive layout, dark/light theme toggle (no-flash), accessible form controls |
+| Quality | ESLint + TypeScript + production build CI workflow, env template, screenshots |
 
-## Tech stack
+## Architecture
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 16 (App Router, Turbopack) + React 19 + TypeScript |
-| Styling | Tailwind CSS v4 (`@theme` tokens, `@tailwindcss/postcss`) |
-| Database | PostgreSQL via Prisma ORM |
-| Auth | Better Auth (credentials, Prisma adapter) |
-| State | Zustand (cart, wishlist, UI) |
-| Validation | Zod |
-| Payments | Stripe (optional) + Cash on Delivery |
-| Maps | Google Maps JavaScript API (`@react-google-maps/api`) with Places search + Geocoder; Leaflet/OpenStreetMap fallback when no API key is set |
-| Images | Cloudinary upload API, picsum.photos for seed data |
+```mermaid
+flowchart TD
+    U[Customer / Admin Browser] --> UI[Next.js App Router UI]
+    UI --> THEME[Theme Provider\nDark / Light]
+    UI --> STORE[Storefront Pages]
+    UI --> ADMIN[Admin Dashboard]
 
-## Getting started
+    STORE --> SA[Server Actions / Queries]
+    ADMIN --> SA
+    STORE --> API[Route Handlers / API]
+    ADMIN --> API
 
-### Prerequisites
-- Node.js 20+
-- A PostgreSQL database (local, or a free [Neon](https://neon.tech) instance)
+    SA --> AUTH[Better Auth Session / Role Checks]
+    API --> AUTH
+    SA --> PRISMA[Prisma Client]
+    API --> PRISMA
+    PRISMA --> DB[(PostgreSQL)]
 
-### Setup
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Configure environment
-cp .env.example .env
-# then fill in DATABASE_URL, AUTH_SECRET (openssl rand -base64 32)
-# and NEXT_PUBLIC_GOOGLE_MAPS_API_KEY (Maps JavaScript API + Places enabled,
-# used by the interactive address-picker map and its Geocoder)
-
-# 3. Create schema and push migrations
-npm run db:migrate   # or: npm run db:deploy for production DBs
-
-# 4. Seed categories, products, coupons, demo users and sample orders
-npm run db:seed
-
-# 5. Start the dev server
-npm run dev
+    API --> STRIPE[Stripe\noptional]
+    API --> CLOUD[Cloudinary\noptional]
+    STORE --> MAPS[Google Maps / Leaflet\noptional]
 ```
 
-Open http://localhost:3000.
+## Tech Stack
 
-### Demo accounts (created by the seed script)
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Backend:** Next.js server actions/route handlers, Prisma ORM
+- **Database:** PostgreSQL
+- **Auth:** Better Auth (email/password, Prisma adapter)
+- **State/UI:** Zustand (cart), next-themes (dark/light), Lucide icons
+- **Payments/Uploads/Maps (optional):** Stripe, Cloudinary, Google Maps + Leaflet
+- **Tooling:** ESLint, TypeScript, GitHub Actions CI
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | admin@shoppk.pk | Admin@1234 |
-| Customer | customer@shoppk.pk | Customer@123 |
-| Customer | sara@shoppk.pk | Customer@123 |
+## Local Setup (npm)
 
-Admin dashboard: http://localhost:3000/admin
+### 1) Install dependencies
+```bash
+npm ci
+```
 
-### Coupons seeded
-- `WELCOME10` — 10% off (max Rs 1,500 off), min order Rs 1,500
-- `SAVE500` — Rs 500 off, min order Rs 4,000
-- `BIGSAVE` — Rs 2,000 off, min order Rs 15,000 (usable twice per user)
+### 2) Configure environment
+Create a local env file from the template:
+```bash
+cp .env.example .env
+```
+Fill at least:
+- `DATABASE_URL` (PostgreSQL connection string)
+- `AUTH_SECRET` (long random secret)
+- `NEXT_PUBLIC_APP_URL` (e.g. `http://localhost:3000`)
+
+Optional integrations:
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+- `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
+
+### 3) Set up database
+```bash
+npx prisma generate
+npm run db:migrate
+npm run db:seed
+```
+
+### 4) Run the app
+```bash
+npm run dev
+```
+Open `http://localhost:3000`.
+
+## Demo / Admin Notes
+
+- The seed script creates demo catalog data and an admin user (defaults: `admin@shoppk.pk` / `Admin@1234`, or values from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `.env`).
+- Customer flows (cart/checkout/orders) require a configured PostgreSQL database.
+- Stripe and Cloudinary are optional; COD and core storefront flows work without them when configured locally.
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Next.js dev server |
-| `npm run build` | Production build |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint |
-| `npm run db:migrate` | Run Prisma migrations (dev) |
-| `npm run db:deploy` | Apply migrations to a production DB |
-| `npm run db:seed` | Seed demo data from `prisma/seed.ts` |
-
-## Deployment (Vercel + Neon)
-
-1. Create a Postgres database on [Neon](https://neon.tech) and copy both connection strings (pooled for runtime, direct for migrations).
-2. Push the repo to GitHub and import it into [Vercel](https://vercel.com/new).
-3. Add the environment variables from `.env.example` in Vercel → Project → Settings → Environment Variables:
-   - `DATABASE_URL` / `DATABASE_URL_POOLED`
-   - `AUTH_SECRET` (generate a fresh one)
-   - `NEXT_PUBLIC_APP_URL` set to your deployed domain
-   - Cloudinary keys (optional, needed for admin image uploads)
-   - Stripe keys + webhook secret (optional)
-   - `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (address-picker map + search + Geocoder)
-4. Apply the schema once from your machine against the production URL:
-   ```bash
-   DATABASE_URL="<prod-url>" npx prisma migrate deploy
-   DATABASE_URL="<prod-url>" npm run db:seed   # optional demo data
-   ```
-5. Deploy. For Stripe, add a webhook endpoint pointing at `https://<your-domain>/api/webhooks/stripe`.
-
-## Project structure
-
+```bash
+npm run dev         # Start Next.js dev server
+npm run lint        # ESLint
+npm run typecheck   # TypeScript (tsc --noEmit)
+npm run build       # Production build
+npm run start       # Start production server
+npm run db:migrate  # Prisma migrate dev
+npm run db:deploy   # Prisma migrate deploy
+npm run db:seed     # Seed demo data
 ```
-src/
-  app/
-    (store)/            # Customer storefront routes (cart, checkout, wishlist, account…)
-    admin/              # Admin dashboard (protected)
-    login/ signup/      # Auth pages
-    api/                # Route handlers (auth, search, upload signature, Stripe webhook)
-  components/
-    store/              # Storefront components
-    admin/              # Admin components
-    ui/                 # Reusable UI primitives (button, dialog, form, select…)
-  lib/                  # money, validators, session, auth, prisma clients
-  server/
-    actions/            # Server actions (auth, cart, checkout, admin, review)
-    queries/            # Data-access queries (products, orders, admin analytics)
-    orders.ts           # Order placement, cancellation, status timeline
-    pricing.ts          # Totals, shipping, coupon logic
-prisma/
-  schema.prisma
-  seed.ts
-  migrations/
+
+## Quality Checks
+
+```bash
+npx prisma generate
+npm run lint
+npm run build
+npm run typecheck
 ```
+
+> CI runs the same checks in a build-safe order (`prisma generate` -> `lint` -> `build` -> `typecheck`) with placeholder env values for build only.
+
+## Screenshots
+
+| Cart (Light Mode) | Cart (Dark Mode) |
+|---|---|
+| ![Cart light](docs/screenshots/home-light.png) | ![Cart dark](docs/screenshots/home-dark.png) |
+
+| Sign Up | Login |
+|---|---|
+| ![Signup](docs/screenshots/product-catalog.png) | ![Login](docs/screenshots/login.png) |
+
+> Screenshots were captured from static/auth/cart routes in a local production run without a PostgreSQL instance. DB-backed catalog/product/admin pages require a configured `DATABASE_URL`.
+
+## Limitations
+
+- This is a portfolio/demo marketplace, not a production-hardened commerce platform.
+- Most data-backed pages require a reachable PostgreSQL database (`DATABASE_URL`).
+- Stripe/Cloudinary/Google Maps features depend on valid external credentials.
+- No automated end-to-end CI test suite is wired yet (lint/typecheck/build are enforced).
+
+## License
+
+MIT - see [LICENSE](./LICENSE).

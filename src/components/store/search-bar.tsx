@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -74,7 +74,7 @@ export function SearchBar({ className }: { className?: string }) {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Search in ShopPK…"
+          placeholder="Search in ShopPK..."
           className="h-10 w-full rounded-l-lg border border-zinc-200 border-r-0 bg-white px-4 text-sm placeholder:text-zinc-400 focus:border-brand-400 focus:outline-none"
           aria-label="Search products"
         />
@@ -100,12 +100,12 @@ export function SearchBar({ className }: { className?: string }) {
       {open && suggestions && query.trim().length >= 2 && (
         <div className="absolute left-0 right-0 top-11 z-40 mx-auto max-h-96 overflow-y-auto rounded-b-xl border border-zinc-200 bg-white p-2 shadow-2xl animate-fade-up">
           {loading && !suggestions.products.length && !suggestions.categories.length && (
-            <p className="px-3 py-4 text-sm text-zinc-400">Searching…</p>
+            <p className="px-3 py-4 text-sm text-zinc-400">Searching...</p>
           )}
           {!loading &&
             suggestions.products.length === 0 &&
             suggestions.categories.length === 0 && (
-              <p className="px-3 py-4 text-sm text-zinc-400">No results for “{query.trim()}”</p>
+              <p className="px-3 py-4 text-sm text-zinc-400">No results for &quot;{query.trim()}&quot;</p>
             )}
           {suggestions.categories.length > 0 && (
             <div className="mb-1 space-y-0.5 border-b border-zinc-100 pb-1">
@@ -145,3 +145,4 @@ export function SearchBar({ className }: { className?: string }) {
     </div>
   );
 }
+

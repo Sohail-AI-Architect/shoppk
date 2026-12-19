@@ -75,7 +75,7 @@ export function HeroBanner() {
             aria-label={`Slide ${i + 1}`}
             className={cn(
               "h-1.5 rounded-full transition-all",
-              i === index ? "w-7 bg-brand-600" : "w-1.5 bg-zinc-300 hover:bg-zinc-400"
+              i === index ? "w-7 bg-brand-600" : "w-1.5 bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-600 dark:hover:bg-zinc-500"
             )}
           />
         ))}

@@ -12,7 +12,10 @@ import {
   LogOut,
   ChevronDown,
   Package,
+  Moon,
+  Sun,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { SearchBar } from "@/components/store/search-bar";
 import { CartBadge } from "@/components/store/cart-drawer";
 import { useCartStore } from "@/store/cart";
@@ -21,6 +24,23 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 type Category = { id: string; name: string; slug: string };
+
+function ThemeToggle({ className = "" }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []); // eslint-disable-line react-hooks/set-state-in-effect
+  const isDark = mounted && resolvedTheme === "dark";
+  return (
+    <button
+      type="button"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${className}`}
+    >
+      {mounted ? (isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />) : <span className="h-4 w-4" />}
+    </button>
+  );
+}
 
 export function Header({ categories }: { categories: Category[] }) {
   const [userOpen, setUserOpen] = useState(false);
@@ -52,7 +72,8 @@ export function Header({ categories }: { categories: Category[] }) {
             <SearchBar className="mx-auto max-w-2xl" />
           </div>
 
-          <nav className="ml-auto flex items-center gap-3 md:gap-5">
+          <nav className="ml-auto flex items-center gap-2 md:gap-4">
+            <ThemeToggle />
             <Link href="/wishlist" className="flex flex-col items-center text-zinc-100 hover:text-white">
               <Heart className="h-5 w-5" />
               <span className="hidden text-[11px] lg:block">Wishlist</span>

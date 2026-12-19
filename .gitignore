@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -45,3 +46,7 @@ next-env.d.ts
 /server*.err.log
 /audit-crawl-out.json
 /e2e-*-summary.json
+
+# local test artifact
+/e2e-summary.json
+
