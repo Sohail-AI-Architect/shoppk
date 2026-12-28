@@ -11,6 +11,12 @@
 
 ShopPK is a full-stack Pakistani e-commerce marketplace demo built with Next.js App Router, TypeScript, Prisma/PostgreSQL, and Better Auth. It includes a customer storefront (catalog, cart, checkout, wishlist, account/orders), a real admin dashboard, and optional Stripe/Cloudinary/Google Maps integrations - with a polished light/dark UI.
 
+## What to try
+
+Start with the local catalog and follow a sample product into the cart. Review the demo account restrictions before trying admin operations.
+
+[Inspect CI runs](https://github.com/Sohail-AI-Architect/shoppk/actions)
+
 ## Highlights
 
 | Area | What it includes |
@@ -57,6 +63,19 @@ flowchart TD
 - **State/UI:** Zustand (cart), next-themes (dark/light), Lucide icons
 - **Payments/Uploads/Maps (optional):** Stripe, Cloudinary, Google Maps + Leaflet
 - **Tooling:** ESLint, TypeScript, GitHub Actions CI
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `DATABASE_URL` | |
+| [.env.example](.env.example) | `NEXT_PUBLIC_APP_URL` | |
+| [.env.example](.env.example) | `AUTH_SECRET` | |
+
+</details>
 
 ## Local Setup (npm)
 
